@@ -1,0 +1,719 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Syne:wght@400;700;800&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --gold: #B8972A;
+  --gold-light: #D4AF37;
+  --gold-dim: #8B6D1A;
+  --gold-pale: #F0E4B0;
+  --white: #FFFFFF;
+  --off-white: #FAFAF8;
+  --cream: #F5F2EA;
+  --light: #EDE8DC;
+  --text-dark: #1A1510;
+  --text-mid: #4A3F28;
+  --text-soft: #7A6A48;
+  --border-gold: rgba(184,151,42,0.25);
+  --border-gold-strong: rgba(184,151,42,0.5);
+}
+
+body {
+  background: var(--white);
+  color: var(--text-dark);
+  font-family: 'Syne', sans-serif;
+  overflow-x: hidden;
+}
+
+.serif { font-family: 'Cormorant Garamond', serif; }
+
+nav {
+  position: sticky; top: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2.5rem; height: 64px;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 0.5px solid var(--border-gold-strong);
+}
+
+.logo {
+  font-size: 22px; font-weight: 800; letter-spacing: 6px;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+.logo span { color: var(--text-dark); }
+
+nav ul { display: flex; gap: 2rem; list-style: none; }
+
+nav ul li a {
+  font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--text-soft); text-decoration: none; transition: color 0.3s;
+}
+
+nav ul li a:hover { color: var(--gold); }
+
+.nav-cta {
+  padding: 8px 20px; border: 1px solid var(--gold);
+  font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--gold); background: transparent;
+  cursor: pointer; transition: all 0.3s; font-family: 'Syne', sans-serif;
+}
+
+.nav-cta:hover { background: var(--gold); color: var(--white); }
+
+.ticker-wrap {
+  background: var(--gold); padding: 10px 0; overflow: hidden;
+}
+
+.ticker {
+  display: flex; white-space: nowrap;
+  animation: tickerScroll 30s linear infinite;
+}
+
+.ticker-item {
+  padding: 0 2rem; font-size: 10px; letter-spacing: 4px;
+  text-transform: uppercase; color: var(--white); font-weight: 700;
+}
+
+@keyframes tickerScroll { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+.hero {
+  position: relative; min-height: 88vh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; overflow: hidden; padding: 4rem 2rem;
+  background: var(--off-white);
+}
+
+.hero-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(184,151,42,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(184,151,42,0.06) 1px, transparent 1px);
+  background-size: 60px 60px;
+  animation: gridDrift 30s linear infinite;
+}
+
+@keyframes gridDrift { 0%{background-position:0 0} 100%{background-position:60px 60px} }
+
+.hero-eyebrow {
+  font-size: 10px; letter-spacing: 6px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 1.5rem;
+  animation: fadeUp 1s ease both;
+}
+
+.hero-title {
+  font-size: clamp(52px, 9vw, 100px); font-weight: 800;
+  line-height: 0.9; letter-spacing: -2px; color: var(--text-dark);
+  animation: fadeUp 1s ease 0.15s both;
+}
+
+.hero-title .gold { color: var(--gold); }
+
+.hero-tagline {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(18px, 2.5vw, 26px); font-weight: 300;
+  color: var(--text-soft); margin-top: 1.5rem; letter-spacing: 1px;
+  animation: fadeUp 1s ease 0.3s both;
+}
+
+.hero-divider {
+  width: 80px; height: 1px; background: var(--gold);
+  margin: 2rem auto; opacity: 0.6;
+  animation: fadeUp 1s ease 0.4s both;
+}
+
+.hero-ctas {
+  display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+  animation: fadeUp 1s ease 0.5s both;
+}
+
+.btn-primary {
+  padding: 14px 36px; background: var(--gold);
+  color: var(--white); font-size: 11px; letter-spacing: 3px;
+  text-transform: uppercase; border: none; cursor: pointer;
+  font-family: 'Syne', sans-serif; font-weight: 700; transition: all 0.3s;
+}
+
+.btn-primary:hover { background: var(--gold-dim); transform: translateY(-2px); }
+
+.btn-outline {
+  padding: 14px 36px; background: transparent;
+  color: var(--gold); font-size: 11px; letter-spacing: 3px;
+  text-transform: uppercase; border: 1px solid var(--gold);
+  cursor: pointer; font-family: 'Syne', sans-serif; font-weight: 700;
+  transition: all 0.3s;
+}
+
+.btn-outline:hover { background: var(--gold-pale); transform: translateY(-2px); }
+
+.hero-stats {
+  display: flex; gap: 3rem; margin-top: 4rem; flex-wrap: wrap; justify-content: center;
+  animation: fadeUp 1s ease 0.65s both;
+}
+
+.hero-stat { text-align: center; }
+.hero-stat .num { font-size: 32px; font-weight: 800; color: var(--gold); display: block; line-height: 1; }
+.hero-stat .lbl { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--text-soft); margin-top: 6px; display: block; }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+
+section { padding: 6rem 2.5rem; max-width: 1200px; margin: 0 auto; }
+
+.section-eyebrow { font-size: 10px; letter-spacing: 6px; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+
+.section-title { font-size: clamp(32px, 5vw, 56px); font-weight: 800; line-height: 1.05; letter-spacing: -1px; color: var(--text-dark); }
+
+.section-sub { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 300; color: var(--text-soft); margin-top: 1rem; max-width: 600px; }
+
+.divider-gold { width: 100%; height: 0.5px; background: linear-gradient(90deg, transparent, var(--border-gold-strong), transparent); }
+
+.dash-preview {
+  margin-top: 4rem;
+  border: 0.5px solid var(--border-gold-strong);
+  background: var(--white);
+  overflow: hidden;
+}
+
+.dash-header {
+  padding: 1rem 1.5rem;
+  border-bottom: 0.5px solid var(--border-gold);
+  display: flex; align-items: center; gap: 0.75rem;
+  background: var(--cream);
+}
+
+.dash-dot { width: 10px; height: 10px; border-radius: 50%; }
+
+.dash-title-bar {
+  font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--text-soft); margin-left: auto; margin-right: auto;
+}
+
+.dash-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 1px; background: var(--border-gold);
+}
+
+.dash-metric { background: var(--white); padding: 1.5rem; }
+.dash-metric .label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--text-soft); margin-bottom: 0.5rem; }
+.dash-metric .value { font-size: 28px; font-weight: 800; color: var(--text-dark); line-height: 1; }
+.dash-metric .value .gold { color: var(--gold); }
+.dash-metric .change { font-size: 11px; color: #3a8f3a; margin-top: 4px; }
+
+.dash-chart-row {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+  background: var(--border-gold); margin-top: 1px;
+}
+
+.dash-panel { background: var(--white); padding: 1.5rem; }
+.dash-panel .p-title { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--text-soft); margin-bottom: 1rem; }
+
+.mini-bars { display: flex; align-items: flex-end; gap: 4px; height: 60px; }
+.mini-bar {
+  flex: 1; background: var(--gold-pale);
+  border-top: 2px solid var(--gold);
+  animation: barGrow 1s ease both;
+}
+
+@keyframes barGrow { from{transform:scaleY(0);transform-origin:bottom} to{transform:scaleY(1)} }
+
+.ai-status-list { display: flex; flex-direction: column; gap: 8px; }
+.ai-status-item { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-soft); }
+.ai-dot { width: 6px; height: 6px; border-radius: 50%; background: #3a8f3a; flex-shrink: 0; animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+.systems-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+  background: var(--border-gold); margin-top: 3rem;
+  border: 0.5px solid var(--border-gold);
+}
+
+.sys-card {
+  background: var(--white); padding: 2rem;
+  position: relative; overflow: hidden; transition: background 0.3s;
+}
+
+.sys-card:hover { background: var(--cream); }
+
+.sys-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0; transition: opacity 0.3s;
+}
+
+.sys-card:hover::before { opacity: 1; }
+
+.sys-icon { font-size: 28px; margin-bottom: 1rem; color: var(--gold); }
+.sys-number { position: absolute; top: 1.5rem; right: 1.5rem; font-size: 40px; font-weight: 800; color: rgba(184,151,42,0.08); line-height: 1; }
+.sys-name { font-size: 13px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 0.5rem; color: var(--text-dark); }
+.sys-desc { font-family: 'Cormorant Garamond', serif; font-size: 15px; color: var(--text-soft); line-height: 1.5; }
+.sys-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 1rem; }
+.pill { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; padding: 3px 8px; border: 0.5px solid var(--border-gold-strong); color: var(--gold-dim); background: var(--gold-pale); }
+
+.revenue-grid {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px;
+  background: var(--border-gold); margin-top: 3rem;
+  border: 0.5px solid var(--border-gold);
+}
+
+.rev-card { background: var(--white); padding: 2rem 1.25rem; text-align: center; }
+.rev-card:hover { background: var(--cream); }
+.rev-num { font-size: 11px; letter-spacing: 2px; color: var(--gold); margin-bottom: 1rem; }
+.rev-icon { font-size: 24px; color: var(--text-dark); margin-bottom: 0.75rem; }
+.rev-name { font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 0.5rem; color: var(--text-dark); }
+.rev-desc { font-size: 12px; color: var(--text-soft); line-height: 1.5; }
+
+.owner-split {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+  background: var(--border-gold); margin-top: 3rem;
+  border: 0.5px solid var(--border-gold);
+}
+
+.owner-side { background: var(--white); padding: 3rem; }
+.owner-side-title { font-size: 10px; letter-spacing: 4px; text-transform: uppercase; color: var(--text-soft); margin-bottom: 2rem; }
+.owner-item { display: flex; gap: 1rem; margin-bottom: 1.25rem; }
+.owner-icon { font-size: 18px; flex-shrink: 0; margin-top: 2px; color: var(--text-soft); }
+.owner-text { font-size: 14px; color: var(--text-soft); line-height: 1.4; }
+
+.pages-grid {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px;
+  background: var(--border-gold); margin-top: 3rem;
+  border: 0.5px solid var(--border-gold);
+}
+
+.page-item { background: var(--white); padding: 1.25rem 1rem; text-align: center; transition: background 0.3s; }
+.page-item:hover { background: var(--cream); }
+.page-item i { font-size: 20px; color: var(--gold); margin-bottom: 8px; display: block; }
+.page-item span { font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--text-soft); }
+
+.tech-row { display: flex; flex-wrap: wrap; gap: 1px; background: var(--border-gold); margin-top: 3rem; border: 0.5px solid var(--border-gold); }
+.tech-badge { background: var(--white); padding: 1rem 1.5rem; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-soft); display: flex; align-items: center; gap: 8px; transition: background 0.3s; }
+.tech-badge:hover { background: var(--cream); }
+.tech-badge i { color: var(--gold); font-size: 16px; }
+
+.cta-section { text-align: center; padding: 8rem 2rem; background: var(--cream); position: relative; overflow: hidden; }
+
+.live-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(58,143,58,0.08); border: 0.5px solid rgba(58,143,58,0.3);
+  padding: 4px 12px; margin-bottom: 1rem;
+}
+
+.live-badge span { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #3a8f3a; }
+.live-badge .ldot { width: 6px; height: 6px; border-radius: 50%; background: #3a8f3a; animation: pulse 2s infinite; }
+
+footer {
+  border-top: 0.5px solid var(--border-gold-strong);
+  padding: 3rem 2.5rem;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 1rem; background: var(--cream);
+}
+
+.footer-logo { font-size: 18px; font-weight: 800; letter-spacing: 5px; color: var(--gold); }
+.footer-copy { font-size: 11px; color: var(--text-soft); letter-spacing: 2px; }
+.footer-tag { font-family: 'Cormorant Garamond', serif; font-size: 14px; color: var(--text-soft); }
+
+::-webkit-scrollbar { width: 2px; }
+::-webkit-scrollbar-track { background: var(--white); }
+::-webkit-scrollbar-thumb { background: var(--gold); }
+</style>
+
+<h2 class="sr-only">URBANEX — منصة الأعمال المدعومة بالذكاء الاصطناعي</h2>
+
+<nav>
+  <div class="logo">URBAN<span>EX</span></div>
+  <ul>
+    <li><a href="#">الأنظمة</a></li>
+    <li><a href="#">الإيرادات</a></li>
+    <li><a href="#">لوحة التحكم</a></li>
+    <li><a href="#">الأسعار</a></li>
+  </ul>
+  <button class="nav-cta" onclick="sendPrompt('أريد الوصول إلى لوحة تحكم URBANEX')">دخول البوابة</button>
+</nav>
+
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span class="ticker-item">الذكاء الاصطناعي نشط ◆</span>
+    <span class="ticker-item">12 حملة جارية ◆</span>
+    <span class="ticker-item">الإيرادات: $48,291 اليوم ◆</span>
+    <span class="ticker-item">ROAS: 4.7x ◆</span>
+    <span class="ticker-item">340 طلب منجز ◆</span>
+    <span class="ticker-item">صفر عمل يدوي ◆</span>
+    <span class="ticker-item">الذكاء الاصطناعي نشط ◆</span>
+    <span class="ticker-item">12 حملة جارية ◆</span>
+    <span class="ticker-item">الإيرادات: $48,291 اليوم ◆</span>
+    <span class="ticker-item">ROAS: 4.7x ◆</span>
+    <span class="ticker-item">340 طلب منجز ◆</span>
+    <span class="ticker-item">صفر عمل يدوي ◆</span>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hero-grid"></div>
+
+  <div class="live-badge">
+    <div class="ldot"></div>
+    <span>جميع أنظمة الذكاء الاصطناعي تعمل</span>
+  </div>
+
+  <p class="hero-eyebrow">إمبراطورية التجارة الذاتية</p>
+
+  <h1 class="hero-title">URBAN<span class="gold">EX</span></h1>
+
+  <p class="hero-tagline serif">الذكاء الاصطناعي يعمل. أنت تربح.</p>
+  <div class="hero-divider"></div>
+
+  <div class="hero-ctas">
+    <button class="btn-primary" onclick="sendPrompt('أريد الوصول إلى لوحة تحكم URBANEX ورؤية الأرباح')">دخول لوحة التحكم</button>
+    <button class="btn-outline" onclick="sendPrompt('كيف يعمل نظام URBANEX الذاتي؟ اشرح لي بالتفصيل')">كيف يعمل</button>
+  </div>
+
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <span class="num" id="rev">$0</span>
+      <span class="lbl">الإيرادات المحققة</span>
+    </div>
+    <div class="hero-stat">
+      <span class="num">11</span>
+      <span class="lbl">قسم ذكاء اصطناعي</span>
+    </div>
+    <div class="hero-stat">
+      <span class="num">24/7</span>
+      <span class="lbl">بلا توقف</span>
+    </div>
+    <div class="hero-stat">
+      <span class="num">0</span>
+      <span class="lbl">مهام يدوية</span>
+    </div>
+  </div>
+</div>
+
+<div class="divider-gold"></div>
+
+<section>
+  <p class="section-eyebrow">مركز التحكم للمالك</p>
+  <h2 class="section-title">الشاشة الوحيدة<br>التي ستحتاجها</h2>
+  <p class="section-sub serif">سجّل الدخول. راقب الأرباح. اسحب الأموال. كل شيء آخر تتولاه الإمبراطورية الذكية.</p>
+
+  <div class="dash-preview">
+    <div class="dash-header">
+      <div class="dash-dot" style="background:#ff5f56"></div>
+      <div class="dash-dot" style="background:#ffbd2e"></div>
+      <div class="dash-dot" style="background:#27c93f"></div>
+      <span class="dash-title-bar">URBANEX — مركز التحكم الذكي — عرض المالك</span>
+    </div>
+
+    <div class="dash-grid">
+      <div class="dash-metric">
+        <div class="label">إيرادات اليوم</div>
+        <div class="value"><span class="gold">$</span><span id="d1">48,291</span></div>
+        <div class="change">↑ 23% مقارنة بالأمس</div>
+      </div>
+      <div class="dash-metric">
+        <div class="label">صافي الربح</div>
+        <div class="value"><span class="gold">$</span>31,840</div>
+        <div class="change">↑ 18% مقارنة بالأمس</div>
+      </div>
+      <div class="dash-metric">
+        <div class="label">الحملات النشطة</div>
+        <div class="value">12</div>
+        <div class="change">↑ 3 تم توسيعها اليوم</div>
+      </div>
+      <div class="dash-metric">
+        <div class="label">ROAS</div>
+        <div class="value">4.<span class="gold">7</span>x</div>
+        <div class="change">↑ 0.3 هذا الأسبوع</div>
+      </div>
+    </div>
+
+    <div class="dash-chart-row">
+      <div class="dash-panel">
+        <div class="p-title">الإيرادات — 7 أيام</div>
+        <div class="mini-bars">
+          <div class="mini-bar" style="height:40%;animation-delay:0s"></div>
+          <div class="mini-bar" style="height:55%;animation-delay:0.1s"></div>
+          <div class="mini-bar" style="height:45%;animation-delay:0.2s"></div>
+          <div class="mini-bar" style="height:70%;animation-delay:0.3s"></div>
+          <div class="mini-bar" style="height:62%;animation-delay:0.4s"></div>
+          <div class="mini-bar" style="height:85%;animation-delay:0.5s"></div>
+          <div class="mini-bar" style="height:100%;animation-delay:0.6s"></div>
+        </div>
+      </div>
+      <div class="dash-panel">
+        <div class="p-title">حالة أنظمة الذكاء الاصطناعي</div>
+        <div class="ai-status-list">
+          <div class="ai-status-item"><div class="ai-dot"></div> الذكاء الرئيسي — وضع النمو نشط</div>
+          <div class="ai-status-item"><div class="ai-dot"></div> محرك الإعلانات — 12 حملة مباشرة</div>
+          <div class="ai-status-item"><div class="ai-dot"></div> مدير المتجر — يحسّن الآن</div>
+          <div class="ai-status-item"><div class="ai-dot"></div> مصنع المحتوى — ينشر الآن</div>
+          <div class="ai-status-item"><div class="ai-dot"></div> دعم العملاء — 340 تم حلها</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-gold"></div>
+
+<section>
+  <p class="section-eyebrow">الذكاء المستقل</p>
+  <h2 class="section-title">11 قسم بالذكاء الاصطناعي.<br>صفر موظفين.</h2>
+  <p class="section-sub serif">إمبراطورية أعمال كاملة تديرها أنظمة ذكية تعمل في تناغم تام على مدار الساعة.</p>
+
+  <div class="systems-grid">
+    <div class="sys-card">
+      <div class="sys-number">01</div>
+      <div class="sys-icon"><i class="ti ti-brain" aria-hidden="true"></i></div>
+      <div class="sys-name">الذكاء الرئيسي CEO</div>
+      <div class="sys-desc">العقل التجاري الأعلى. يتخذ قرارات النمو، يخصص الميزانيات، يوسّع الرابحين، يوقف الخاسرين.</div>
+      <div class="sys-pills"><span class="pill">قرارات</span><span class="pill">نمو</span><span class="pill">استراتيجية</span></div>
+    </div>
+    <div class="sys-card">
+      <div class="sys-number">02</div>
+      <div class="sys-icon"><i class="ti ti-building-store" aria-hidden="true"></i></div>
+      <div class="sys-name">مدير المتجر</div>
+      <div class="sys-desc">يدير المخزون، يختار المنتجات الرابحة، يحذف المتأخرة، يحسّن تجربة الشراء تلقائياً.</div>
+      <div class="sys-pills"><span class="pill">مخزون</span><span class="pill">منتجات</span><span class="pill">تجربة</span></div>
+    </div>
+    <div class="sys-card">
+      <div class="sys-number">03</div>
+      <div class="sys-icon"><i class="ti ti-telescope" aria-hidden="true"></i></div>
+      <div class="sys-name">محرك البحث عن المنتجات</div>
+      <div class="sys-desc">يتتبع تريندات TikTok، يرصد الأسواق العالمية، يتنبأ بالمنتجات الرابحة، يستوردها تلقائياً.</div>
+      <div class="sys-pills"><span class="pill">تيك توك</span><span class="pill">ترندات</span><span class="pill">تحليل</span></div>
+    </div>
+    <div class="sys-card">
+      <div class="sys-number">04</div>
+      <div class="sys-icon"><i class="ti ti-currency-dollar" aria-hidden="true"></i></div>
+      <div class="sys-name">محرك التسعير</div>
+      <div class="sys-desc">يتابع أسعار المنافسين لحظياً، يعظّم الهوامش، يطبّق التسعير النفسي والإلحاح التلقائي.</div>
+      <div class="sys-pills"><span class="pill">ديناميكي</span><span class="pill">هوامش</span><span class="pill">إلحاح</span></div>
+    </div>
+    <div class="sys-card">
+      <div class="sys-number">05</div>
+      <div class="sys-icon"><i class="ti ti-speakerphone" aria-hidden="true"></i></div>
+      <div class="sys-name">قسم التسويق</div>
+      <div class="sys-desc">يطلق الإعلانات، يراقب ROAS، يوسّع الرابحين، يوقف الخاسرين عبر TikTok وMeta وGoogle وYouTube.</div>
+      <div class="sys-pills"><span class="pill">تيك توك</span><span class="pill">ميتا</span><span class="pill">جوجل</span></div>
+    </div>
+    <div class="sys-card">
+      <div class="sys-number">06</div>
+      <div class="sys-icon"><i class="ti ti-video" aria-hidden="true"></i></div>
+      <div class="sys-name">محرك النمو الفيروسي</div>
+      <div class="sys-desc">ينشئ وينشر فيديوهات TikTok والريلز ومحتوى UGC يومياً بدون أي تدخل بشري.</div>
+      <div class="sys-pills"><span class="pill">فيديو</span><span class="pill">UGC</span><span class="pill">فيروسي</span></div>
+    </div>
+    <div class="sys-card">
+      <div class="sys-number">07</div>
+      <div class="sys-icon"><i class="ti ti-headset" aria-hidden="true"></i></div>
+      <div class="sys-name">دعم العملاء الذكي</div>
+      <div class="sys-desc">دعم ذكي 24/7 يجيب على الأسئلة، يعالج المرتجعات، يحسم الشكاوى، ويبيع بذكاء.</div>
+      <div class="sys-pills"><span class="pill">24/7</span><span class="pill">مرتجعات</span><span class="pill">بيع إضافي</span></div>
+    </div>
+    <div class="sys-card">
+      <div class="sys-number">08</div>
+      <div class="sys-icon"><i class="ti ti-palette" aria-hidden="true"></i></div>
+      <div class="sys-name">محرك الهوية البصرية</div>
+      <div class="sys-desc">يولّد الشعارات، يبني العلامات الفرعية، يختار الألوان والخطوط، يطوّر الهوية عبر بيانات A/B.</div>
+      <div class="sys-pills"><span class="pill">شعارات</span><span class="pill">علامة</span><span class="pill">A/B</span></div>
+    </div>
+    <div class="sys-card">
+      <div class="sys-number">09</div>
+      <div class="sys-icon"><i class="ti ti-writing" aria-hidden="true"></i></div>
+      <div class="sys-name">مصنع المحتوى</div>
+      <div class="sys-desc">ينتج أوصاف المنتجات، مقالات SEO، نصوص الإعلانات، صفحات الهبوط والنصوص الفيديو بالجملة.</div>
+      <div class="sys-pills"><span class="pill">SEO</span><span class="pill">فانل</span><span class="pill">كوبي</span></div>
+    </div>
+    <div class="sys-card">
+      <div class="sys-number">10</div>
+      <div class="sys-icon"><i class="ti ti-truck-delivery" aria-hidden="true"></i></div>
+      <div class="sys-name">الدروبشيبينج التلقائي</div>
+      <div class="sys-desc">يزامن الموردين، يُعيد توجيه الطلبات، يتابع الشحنات، يستبدل الموردين الضعفاء تلقائياً.</div>
+      <div class="sys-pills"><span class="pill">طلبات</span><span class="pill">شحن</span><span class="pill">موردون</span></div>
+    </div>
+    <div class="sys-card">
+      <div class="sys-number">11</div>
+      <div class="sys-icon"><i class="ti ti-world" aria-hidden="true"></i></div>
+      <div class="sys-name">محرك التوسع العالمي</div>
+      <div class="sys-desc">دعم ثلاثي اللغات عربي وإنجليزي وفرنسي مع استهداف جغرافي وتسعير إقليمي تلقائي.</div>
+      <div class="sys-pills"><span class="pill">عربي</span><span class="pill">إنجليزي</span><span class="pill">فرنسي</span></div>
+    </div>
+    <div class="sys-card" style="background:var(--cream); cursor:pointer;" onclick="sendPrompt('أخبرني أكثر عن لوحة تحليلات URBANEX — ما البيانات التي تعرضها؟')">
+      <div class="sys-number">→</div>
+      <div class="sys-icon"><i class="ti ti-chart-line" aria-hidden="true"></i></div>
+      <div class="sys-name">لوحة التحليلات</div>
+      <div class="sys-desc">الأرباح الحية، ROAS، معدل التحويل، التوقعات، وتوصيات التوسع — كل شيء أمامك.</div>
+      <div class="sys-pills"><span class="pill">لحظي</span><span class="pill">توقعات</span><span class="pill">رؤى</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-gold"></div>
+
+<section>
+  <p class="section-eyebrow">نموذج الصفر جهد</p>
+  <h2 class="section-title">ما لن تفعله أبداً.<br>ما ستفعله دائماً.</h2>
+
+  <div class="owner-split">
+    <div class="owner-side">
+      <div class="owner-side-title">✕ &nbsp;لن تتدخل أبداً في</div>
+      <div class="owner-item"><span class="owner-icon">—</span><span class="owner-text">إدارة المنتجات أو المخزون</span></div>
+      <div class="owner-item"><span class="owner-icon">—</span><span class="owner-text">إنشاء المحتوى أو إدارة الإعلانات</span></div>
+      <div class="owner-item"><span class="owner-icon">—</span><span class="owner-text">إغلاق المبيعات أو تسليم الخدمات</span></div>
+      <div class="owner-item"><span class="owner-icon">—</span><span class="owner-text">التعامل مع دعم العملاء</span></div>
+      <div class="owner-item"><span class="owner-icon">—</span><span class="owner-text">تحسين الفانلات أو تحليل البيانات</span></div>
+      <div class="owner-item"><span class="owner-icon">—</span><span class="owner-text">إدارة العلامة التجارية أو الهوية</span></div>
+      <div class="owner-item"><span class="owner-icon">—</span><span class="owner-text">تلبية الطلبات أو تتبع الشحنات</span></div>
+    </div>
+    <div class="owner-side" style="border-left: 0.5px solid var(--border-gold-strong);">
+      <div class="owner-side-title" style="color: var(--gold);">✦ &nbsp;إجراءاتك الوحيدة الثلاث</div>
+      <div class="owner-item" style="margin-bottom: 2rem;">
+        <span class="owner-icon" style="color:var(--gold); font-size:22px;">→</span>
+        <div>
+          <div style="font-size:14px; font-weight:700; margin-bottom:4px; color:var(--text-dark);">تسجيل الدخول</div>
+          <div class="owner-text">ادخل إلى لوحة التحكم. هذا كل شيء.</div>
+        </div>
+      </div>
+      <div class="owner-item" style="margin-bottom: 2rem;">
+        <span class="owner-icon" style="color:var(--gold); font-size:22px;">→</span>
+        <div>
+          <div style="font-size:14px; font-weight:700; margin-bottom:4px; color:var(--text-dark);">مراقبة الأرباح</div>
+          <div class="owner-text">إيرادات لحظية وصافي ربح ومقاييس النمو — كلها تلقائية.</div>
+        </div>
+      </div>
+      <div class="owner-item">
+        <span class="owner-icon" style="color:var(--gold); font-size:22px;">→</span>
+        <div>
+          <div style="font-size:14px; font-weight:700; margin-bottom:4px; color:var(--text-dark);">سحب الأرباح</div>
+          <div class="owner-text">Stripe وPayPal والكريبتو — اسحب أموالك متى أردت.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-gold"></div>
+
+<section>
+  <p class="section-eyebrow">هيكل الإيرادات</p>
+  <h2 class="section-title">5 مصادر دخل<br>تعمل تلقائياً</h2>
+
+  <div class="revenue-grid">
+    <div class="rev-card">
+      <div class="rev-num">01</div>
+      <div class="rev-icon"><i class="ti ti-package" aria-hidden="true"></i></div>
+      <div class="rev-name">دروبشيبينج</div>
+      <div class="rev-desc">مبيعات تلقائية بدون مخزون أو مخاطر</div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-num">02</div>
+      <div class="rev-icon"><i class="ti ti-robot" aria-hidden="true"></i></div>
+      <div class="rev-name">خدمات ذكاء اصطناعي</div>
+      <div class="rev-desc">خدمات أتمتة جاهزة تُباع تلقائياً</div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-num">03</div>
+      <div class="rev-icon"><i class="ti ti-file-download" aria-hidden="true"></i></div>
+      <div class="rev-name">منتجات رقمية</div>
+      <div class="rev-desc">تسليم فوري بهامش 100%</div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-num">04</div>
+      <div class="rev-icon"><i class="ti ti-refresh" aria-hidden="true"></i></div>
+      <div class="rev-name">خطط SaaS</div>
+      <div class="rev-desc">دخل شهري متكرر من الاشتراكات</div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-num">05</div>
+      <div class="rev-icon"><i class="ti ti-settings-automation" aria-hidden="true"></i></div>
+      <div class="rev-name">باقات الأتمتة</div>
+      <div class="rev-desc">حزم أتمتة أعمال متميزة للعملاء</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-gold"></div>
+
+<section>
+  <p class="section-eyebrow">هيكل المنصة</p>
+  <h2 class="section-title">15 صفحة.<br>إمبراطورية واحدة.</h2>
+
+  <div class="pages-grid">
+    <div class="page-item"><i class="ti ti-home" aria-hidden="true"></i><span>الرئيسية</span></div>
+    <div class="page-item"><i class="ti ti-building-store" aria-hidden="true"></i><span>المتجر</span></div>
+    <div class="page-item"><i class="ti ti-tools" aria-hidden="true"></i><span>الخدمات</span></div>
+    <div class="page-item"><i class="ti ti-credit-card" aria-hidden="true"></i><span>الأسعار</span></div>
+    <div class="page-item"><i class="ti ti-info-circle" aria-hidden="true"></i><span>من نحن</span></div>
+    <div class="page-item"><i class="ti ti-mail" aria-hidden="true"></i><span>تواصل</span></div>
+    <div class="page-item"><i class="ti ti-lock" aria-hidden="true"></i><span>تسجيل دخول</span></div>
+    <div class="page-item"><i class="ti ti-user-plus" aria-hidden="true"></i><span>إنشاء حساب</span></div>
+    <div class="page-item"><i class="ti ti-dashboard" aria-hidden="true"></i><span>لوحة الذكاء</span></div>
+    <div class="page-item"><i class="ti ti-adjustments" aria-hidden="true"></i><span>مركز الإدارة</span></div>
+    <div class="page-item"><i class="ti ti-chart-bar" aria-hidden="true"></i><span>التحليلات</span></div>
+    <div class="page-item"><i class="ti ti-social" aria-hidden="true"></i><span>مركز السوشيال</span></div>
+    <div class="page-item"><i class="ti ti-search" aria-hidden="true"></i><span>اكتشاف المنتجات</span></div>
+    <div class="page-item"><i class="ti ti-flask" aria-hidden="true"></i><span>مختبر التسويق</span></div>
+    <div class="page-item"><i class="ti ti-users" aria-hidden="true"></i><span>بوابة العملاء</span></div>
+  </div>
+</section>
+
+<div class="divider-gold"></div>
+
+<section>
+  <p class="section-eyebrow">البنية التحتية</p>
+  <h2 class="section-title">المدفوعات والتكاملات</h2>
+
+  <div class="tech-row">
+    <div class="tech-badge"><i class="ti ti-brand-paypal" aria-hidden="true"></i> PayPal</div>
+    <div class="tech-badge"><i class="ti ti-credit-card" aria-hidden="true"></i> Stripe</div>
+    <div class="tech-badge"><i class="ti ti-brand-apple" aria-hidden="true"></i> Apple Pay</div>
+    <div class="tech-badge"><i class="ti ti-brand-google" aria-hidden="true"></i> Google Pay</div>
+    <div class="tech-badge"><i class="ti ti-currency-bitcoin" aria-hidden="true"></i> كريبتو</div>
+    <div class="tech-badge"><i class="ti ti-brand-tiktok" aria-hidden="true"></i> TikTok Ads</div>
+    <div class="tech-badge"><i class="ti ti-brand-meta" aria-hidden="true"></i> Meta Ads</div>
+    <div class="tech-badge"><i class="ti ti-brand-instagram" aria-hidden="true"></i> Instagram</div>
+    <div class="tech-badge"><i class="ti ti-brand-google" aria-hidden="true"></i> Google Ads</div>
+    <div class="tech-badge"><i class="ti ti-brand-youtube" aria-hidden="true"></i> YouTube Ads</div>
+    <div class="tech-badge"><i class="ti ti-world" aria-hidden="true"></i> متعدد المناطق</div>
+    <div class="tech-badge"><i class="ti ti-lock" aria-hidden="true"></i> SSL + أمان</div>
+  </div>
+</section>
+
+<div class="cta-section">
+  <p class="section-eyebrow">جاهز للإطلاق</p>
+  <h2 class="section-title serif" style="font-weight:300; letter-spacing:-1px; color:var(--text-dark);">
+    إمبراطورتك<br>تنتظر التفعيل.
+  </h2>
+  <div style="margin-top: 2.5rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+    <button class="btn-primary" onclick="sendPrompt('ابنِ الموقع الكامل لـ URBANEX بجميع الـ 15 صفحة — ابدأ بالصفحة الرئيسية')">بناء الموقع الكامل</button>
+    <button class="btn-outline" onclick="sendPrompt('صمم لوحة تحكم URBANEX مع جميع التحليلات وتتبع الأرباح')">تصميم لوحة التحكم</button>
+    <button class="btn-outline" onclick="sendPrompt('أنشئ صفحة أسعار URBANEX مع خطط الاشتراك')">عرض الأسعار</button>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo">URBANEX</div>
+  <div class="footer-tag serif">الذكاء الاصطناعي يعمل. أنت تربح.</div>
+  <div class="footer-copy">© 2026 URBANEX — جميع الأنظمة ذاتية التشغيل</div>
+</footer>
+
+<script>
+const revEl = document.getElementById('rev');
+let val = 0;
+const target = 2847291;
+const step = Math.ceil(target / 80);
+function countUp() {
+  val = Math.min(val + step, target);
+  revEl.textContent = '$' + val.toLocaleString();
+  if (val < target) requestAnimationFrame(countUp);
+}
+setTimeout(countUp, 600);
+
+const d1 = document.getElementById('d1');
+setInterval(() => {
+  const base = 48291 + Math.floor(Math.random() * 500 - 250);
+  d1.textContent = base.toLocaleString();
+}, 3000);
+</script>
