@@ -1,0 +1,623 @@
+bash
+
+cat > /mnt/user-data/outputs/index.html << 'HTMLEOF'
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>URBANEX — AI Automation for Businesses</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --gold:#C9A84C;
+  --gold-light:#E2C06A;
+  --gold-dim:#8B6D2E;
+  --gold-pale:#F7EDD0;
+  --black:#0C0B09;
+  --black2:#141310;
+  --black3:#1C1A16;
+  --black4:#242018;
+  --white:#FDFAF4;
+  --white2:#F0EBE0;
+  --text-soft:#8A7D65;
+  --border:#2A2620;
+  --border-gold:rgba(201,168,76,0.2);
+  --border-gold2:rgba(201,168,76,0.4);
+}
+html{scroll-behavior:smooth;}
+body{background:var(--black);color:var(--white);font-family:'DM Sans',sans-serif;overflow-x:hidden;cursor:default;}
+
+/* CURSOR */
+.cursor{width:8px;height:8px;background:var(--gold);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transition:transform 0.15s;mix-blend-mode:difference;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 3rem;height:68px;border-bottom:1px solid var(--border);}
+nav::before{content:'';position:absolute;inset:0;background:rgba(12,11,9,0.85);backdrop-filter:blur(24px);z-index:-1;}
+.logo{font-family:'Playfair Display',serif;font-size:20px;font-weight:900;letter-spacing:4px;color:var(--gold);}
+.logo em{color:var(--white);font-style:normal;}
+nav ul{display:flex;gap:2.5rem;list-style:none;}
+nav ul li a{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--text-soft);text-decoration:none;transition:color 0.3s;font-weight:500;}
+nav ul li a:hover{color:var(--gold);}
+.nav-cta{padding:9px 24px;background:var(--gold);color:var(--black);font-size:11px;letter-spacing:3px;text-transform:uppercase;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:600;transition:all 0.3s;text-decoration:none;display:inline-block;}
+.nav-cta:hover{background:var(--gold-light);}
+
+/* TICKER */
+.ticker-bar{background:var(--gold);padding:8px 0;overflow:hidden;}
+.ticker{display:flex;white-space:nowrap;animation:ticker 35s linear infinite;}
+.tick{padding:0 3rem;font-size:10px;letter-spacing:5px;text-transform:uppercase;color:var(--black);font-weight:700;font-family:'IBM Plex Mono',monospace;}
+.tick-sep{opacity:0.4;}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:8rem 3rem 4rem;gap:4rem;position:relative;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 70% 50%,rgba(201,168,76,0.04) 0%,transparent 70%);}
+.hero-grid-lines{position:absolute;inset:0;background-image:linear-gradient(rgba(201,168,76,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,0.03) 1px,transparent 1px);background-size:80px 80px;}
+.hero-left{position:relative;z-index:1;}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border-gold2);padding:6px 14px;margin-bottom:2rem;}
+.hero-tag-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:blink 2s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+.hero-tag span{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);font-family:'IBM Plex Mono',monospace;}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(44px,5.5vw,78px);font-weight:900;line-height:1.0;letter-spacing:-1px;margin-bottom:1.5rem;}
+.hero-title .line2{color:var(--gold);}
+.hero-title .line3{font-weight:400;font-style:italic;font-size:0.75em;color:var(--text-soft);}
+.hero-sub{font-size:16px;color:var(--text-soft);line-height:1.7;max-width:480px;margin-bottom:2.5rem;font-weight:300;}
+.hero-sub strong{color:var(--white);font-weight:500;}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;}
+.btn-gold{padding:14px 32px;background:var(--gold);color:var(--black);font-size:11px;letter-spacing:3px;text-transform:uppercase;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:700;transition:all 0.3s;text-decoration:none;display:inline-block;}
+.btn-gold:hover{background:var(--gold-light);transform:translateY(-2px);}
+.btn-line{padding:14px 32px;background:transparent;color:var(--gold);font-size:11px;letter-spacing:3px;text-transform:uppercase;border:1px solid var(--border-gold2);cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:700;transition:all 0.3s;text-decoration:none;display:inline-block;}
+.btn-line:hover{border-color:var(--gold);background:rgba(201,168,76,0.06);}
+.hero-right{position:relative;z-index:1;}
+.hero-panel{border:1px solid var(--border);background:var(--black2);overflow:hidden;}
+.panel-header{padding:1rem 1.5rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:0.75rem;background:var(--black3);}
+.panel-dot{width:8px;height:8px;border-radius:50%;}
+.panel-title{font-size:10px;letter-spacing:3px;color:var(--text-soft);font-family:'IBM Plex Mono',monospace;margin-right:auto;}
+.chat-window{padding:1.5rem;display:flex;flex-direction:column;gap:1rem;min-height:280px;}
+.msg{max-width:85%;padding:10px 14px;font-size:13px;line-height:1.5;}
+.msg.ai{background:var(--black3);border:1px solid var(--border);color:var(--white2);align-self:flex-start;border-radius:0 8px 8px 8px;}
+.msg.user{background:var(--gold);color:var(--black);align-self:flex-end;border-radius:8px 0 8px 8px;font-weight:500;}
+.msg-label{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--text-soft);margin-bottom:4px;font-family:'IBM Plex Mono',monospace;}
+.typing{display:flex;gap:4px;padding:14px;align-self:flex-start;}
+.typing span{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:type 1.2s infinite;}
+.typing span:nth-child(2){animation-delay:0.2s;}
+.typing span:nth-child(3){animation-delay:0.4s;}
+@keyframes type{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+.panel-footer{padding:1rem 1.5rem;border-top:1px solid var(--border);display:flex;gap:8px;background:var(--black3);}
+.panel-input{flex:1;background:var(--black);border:1px solid var(--border);padding:8px 12px;color:var(--white);font-size:12px;font-family:'DM Sans',sans-serif;outline:none;}
+.panel-send{background:var(--gold);border:none;padding:8px 14px;cursor:pointer;color:var(--black);}
+
+/* STATS ROW */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.stat-item{padding:2.5rem 2rem;border-right:1px solid var(--border);text-align:center;}
+.stat-item:last-child{border-right:none;}
+.stat-num{font-family:'Playfair Display',serif;font-size:42px;font-weight:900;color:var(--gold);line-height:1;display:block;}
+.stat-label{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--text-soft);margin-top:8px;display:block;}
+
+/* SERVICES */
+.services{padding:7rem 3rem;max-width:1280px;margin:0 auto;}
+.section-tag{font-size:10px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);font-family:'IBM Plex Mono',monospace;margin-bottom:1.2rem;}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(32px,4vw,52px);font-weight:900;line-height:1.1;margin-bottom:1rem;}
+.section-sub{font-size:16px;color:var(--text-soft);font-weight:300;max-width:540px;line-height:1.6;}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);margin-top:4rem;border:1px solid var(--border);}
+.service-card{background:var(--black);padding:2.5rem 2rem;position:relative;overflow:hidden;transition:background 0.4s;}
+.service-card:hover{background:var(--black2);}
+.service-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:0;transition:opacity 0.4s;}
+.service-card:hover::after{opacity:1;}
+.service-num{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:3px;color:var(--text-soft);margin-bottom:1.5rem;}
+.service-icon{font-size:32px;color:var(--gold);margin-bottom:1.2rem;}
+.service-name{font-size:15px;font-weight:600;letter-spacing:1px;margin-bottom:0.6rem;}
+.service-desc{font-size:13px;color:var(--text-soft);line-height:1.6;}
+.service-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:1.2rem;}
+.stag{font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:4px 10px;border:1px solid var(--border-gold);color:var(--gold-dim);font-family:'IBM Plex Mono',monospace;}
+
+/* HOW IT WORKS */
+.how{background:var(--black2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.how-inner{max-width:1280px;margin:0 auto;padding:7rem 3rem;}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);margin-top:4rem;border:1px solid var(--border);}
+.step{background:var(--black2);padding:2.5rem 1.5rem;}
+.step-num{font-family:'IBM Plex Mono',monospace;font-size:36px;font-weight:500;color:rgba(201,168,76,0.15);margin-bottom:1rem;line-height:1;}
+.step-icon{font-size:24px;color:var(--gold);margin-bottom:1rem;}
+.step-name{font-size:14px;font-weight:600;margin-bottom:0.5rem;}
+.step-desc{font-size:12px;color:var(--text-soft);line-height:1.6;}
+
+/* PRICING */
+.pricing{padding:7rem 3rem;max-width:1280px;margin:0 auto;}
+.pricing-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);margin-top:4rem;border:1px solid var(--border);}
+.price-card{background:var(--black);padding:2.5rem 1.5rem;position:relative;transition:background 0.3s;}
+.price-card:hover{background:var(--black2);}
+.price-card.featured{background:var(--black2);}
+.price-card.featured::before{content:'Most Popular';position:absolute;top:0;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--black);font-size:9px;letter-spacing:3px;text-transform:uppercase;padding:4px 16px;font-weight:700;font-family:'IBM Plex Mono',monospace;}
+.price-tier{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--text-soft);font-family:'IBM Plex Mono',monospace;margin-bottom:1.5rem;}
+.price-amount{font-family:'Playfair Display',serif;font-size:48px;font-weight:900;color:var(--white);line-height:1;}
+.price-amount span{font-size:16px;color:var(--text-soft);font-family:'DM Sans',sans-serif;font-weight:300;}
+.price-period{font-size:11px;color:var(--text-soft);margin-top:4px;margin-bottom:1.5rem;}
+.price-divider{height:1px;background:var(--border);margin:1.5rem 0;}
+.price-features{display:flex;flex-direction:column;gap:10px;margin-bottom:2rem;}
+.price-feat{display:flex;align-items:flex-start;gap:8px;font-size:12px;color:var(--text-soft);line-height:1.4;}
+.price-feat i{color:var(--gold);font-size:14px;flex-shrink:0;margin-top:1px;}
+.price-feat.active{color:var(--white2);}
+.price-btn{width:100%;padding:12px;font-size:10px;letter-spacing:3px;text-transform:uppercase;border:1px solid var(--border-gold2);background:transparent;color:var(--gold);cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:600;transition:all 0.3s;}
+.price-btn:hover,.price-card.featured .price-btn{background:var(--gold);color:var(--black);border-color:var(--gold);}
+
+/* MARKETS */
+.markets{background:var(--black2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.markets-inner{max-width:1280px;margin:0 auto;padding:7rem 3rem;}
+.markets-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--border);margin-top:4rem;border:1px solid var(--border);}
+.market-card{background:var(--black2);padding:2rem 1.25rem;text-align:center;transition:background 0.3s;}
+.market-card:hover{background:var(--black3);}
+.market-flag{font-size:36px;margin-bottom:0.75rem;}
+.market-name{font-size:13px;font-weight:600;margin-bottom:0.25rem;}
+.market-desc{font-size:11px;color:var(--text-soft);line-height:1.4;}
+
+/* CTA */
+.cta-section{padding:8rem 3rem;text-align:center;position:relative;overflow:hidden;}
+.cta-section::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:400px;background:radial-gradient(ellipse,rgba(201,168,76,0.07) 0%,transparent 70%);pointer-events:none;}
+.cta-title{font-family:'Playfair Display',serif;font-size:clamp(40px,6vw,80px);font-weight:900;line-height:1.05;margin-bottom:1.5rem;}
+.cta-title em{color:var(--gold);font-style:italic;}
+.cta-sub{font-size:16px;color:var(--text-soft);margin-bottom:3rem;font-weight:300;}
+
+/* CONTACT */
+.contact{border-top:1px solid var(--border);padding:5rem 3rem;max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center;}
+.contact-info .section-title{font-size:clamp(28px,3vw,42px);}
+.contact-ways{display:flex;flex-direction:column;gap:1rem;margin-top:2rem;}
+.contact-way{display:flex;align-items:center;gap:1rem;padding:1.25rem 1.5rem;border:1px solid var(--border);background:var(--black2);transition:border-color 0.3s;text-decoration:none;}
+.contact-way:hover{border-color:var(--border-gold2);}
+.contact-way i{font-size:22px;color:var(--gold);}
+.contact-way-text{font-size:13px;color:var(--white2);}
+.contact-way-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text-soft);}
+.payment-box{border:1px solid var(--border-gold2);background:var(--black2);padding:2.5rem;}
+.payment-title{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);font-family:'IBM Plex Mono',monospace;margin-bottom:1.5rem;}
+.payment-row{display:flex;justify-content:space-between;align-items:center;padding:1rem 0;border-bottom:1px solid var(--border);}
+.payment-row:last-child{border-bottom:none;}
+.pay-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text-soft);}
+.pay-val{font-size:13px;color:var(--white);font-weight:500;font-family:'IBM Plex Mono',monospace;}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:2.5rem 3rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;background:var(--black2);}
+.footer-logo{font-family:'Playfair Display',serif;font-size:18px;font-weight:900;letter-spacing:4px;color:var(--gold);}
+.footer-copy{font-size:11px;color:var(--text-soft);letter-spacing:2px;font-family:'IBM Plex Mono',monospace;}
+.footer-links{display:flex;gap:2rem;}
+.footer-links a{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text-soft);text-decoration:none;transition:color 0.3s;}
+.footer-links a:hover{color:var(--gold);}
+
+/* DIVIDER */
+.divider{width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--border-gold2),transparent);}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.fade-up{animation:fadeUp 0.8s ease both;}
+.d1{animation-delay:0.1s;}.d2{animation-delay:0.25s;}.d3{animation-delay:0.4s;}.d4{animation-delay:0.55s;}
+
+/* MOBILE */
+@media(max-width:900px){
+  nav ul{display:none;}
+  .hero{grid-template-columns:1fr;padding:6rem 1.5rem 3rem;}
+  .hero-right{display:none;}
+  .stats-row{grid-template-columns:repeat(2,1fr);}
+  .services-grid{grid-template-columns:1fr;}
+  .steps{grid-template-columns:repeat(2,1fr);}
+  .pricing-grid{grid-template-columns:repeat(2,1fr);}
+  .markets-grid{grid-template-columns:repeat(3,1fr);}
+  .contact{grid-template-columns:1fr;gap:3rem;}
+  nav{padding:0 1.5rem;}
+  .services,.pricing,.markets-inner,.how-inner{padding:4rem 1.5rem;}
+  .cta-section{padding:5rem 1.5rem;}
+  footer{padding:2rem 1.5rem;}
+}
+
+::-webkit-scrollbar{width:2px;}
+::-webkit-scrollbar-track{background:var(--black);}
+::-webkit-scrollbar-thumb{background:var(--gold-dim);}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+
+<nav>
+  <div class="logo">URBAN<em>EX</em></div>
+  <ul>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get Started</a>
+</nav>
+
+<div class="ticker-bar">
+  <div class="ticker">
+    <span class="tick">AI Customer Support <span class="tick-sep">◆</span></span>
+    <span class="tick">Appointment Booking <span class="tick-sep">◆</span></span>
+    <span class="tick">WhatsApp Automation <span class="tick-sep">◆</span></span>
+    <span class="tick">Auto Follow-Up <span class="tick-sep">◆</span></span>
+    <span class="tick">AI Sales Agent <span class="tick-sep">◆</span></span>
+    <span class="tick">Instagram Integration <span class="tick-sep">◆</span></span>
+    <span class="tick">Global Markets <span class="tick-sep">◆</span></span>
+    <span class="tick">AI Customer Support <span class="tick-sep">◆</span></span>
+    <span class="tick">Appointment Booking <span class="tick-sep">◆</span></span>
+    <span class="tick">WhatsApp Automation <span class="tick-sep">◆</span></span>
+    <span class="tick">Auto Follow-Up <span class="tick-sep">◆</span></span>
+    <span class="tick">AI Sales Agent <span class="tick-sep">◆</span></span>
+    <span class="tick">Instagram Integration <span class="tick-sep">◆</span></span>
+    <span class="tick">Global Markets <span class="tick-sep">◆</span></span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-lines"></div>
+  <div class="hero-left">
+    <div class="hero-tag fade-up">
+      <div class="hero-tag-dot"></div>
+      <span>AI Automation Agency</span>
+    </div>
+    <h1 class="hero-title fade-up d1">
+      Your Business.<br>
+      <span class="line2">Runs Itself.</span><br>
+      <span class="line3">while you sleep.</span>
+    </h1>
+    <p class="hero-sub fade-up d2">We build <strong>AI systems</strong> that respond to customers, book appointments, send follow-ups, close sales, and handle support — <strong>automatically, 24/7.</strong></p>
+    <div class="hero-actions fade-up d3">
+      <a href="#pricing" class="btn-gold">View Pricing</a>
+      <a href="#contact" class="btn-line">Book a Free Call</a>
+    </div>
+  </div>
+  <div class="hero-right fade-up d4">
+    <div class="hero-panel">
+      <div class="panel-header">
+        <div class="panel-dot" style="background:#ff5f56"></div>
+        <div class="panel-dot" style="background:#ffbd2e"></div>
+        <div class="panel-dot" style="background:#27c93f"></div>
+        <span class="panel-title">URBANEX AI — Live Demo</span>
+      </div>
+      <div class="chat-window" id="chatWindow">
+        <div class="msg ai">
+          <div class="msg-label">AI Agent</div>
+          Hello! Welcome to Nova Clinic. How can I help you today?
+        </div>
+        <div class="msg user">Hi, I'd like to book an appointment for next Monday</div>
+        <div class="msg ai">
+          <div class="msg-label">AI Agent</div>
+          Of course! We have slots at 10:00 AM, 2:00 PM, and 4:30 PM on Monday. Which works best for you?
+        </div>
+        <div class="msg user">2 PM works great!</div>
+        <div class="typing" id="typing">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+      <div class="panel-footer">
+        <input class="panel-input" placeholder="Type a message..." readonly>
+        <button class="panel-send"><i class="ti ti-send"></i></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-row">
+  <div class="stat-item">
+    <span class="stat-num">24/7</span>
+    <span class="stat-label">Always Online</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">3s</span>
+    <span class="stat-label">Avg Response Time</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">80%</span>
+    <span class="stat-label">Cost Reduction</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">10+</span>
+    <span class="stat-label">Platforms Integrated</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <p class="section-tag">What We Build</p>
+  <h2 class="section-title">Six AI Systems.<br>One Business. Zero Effort.</h2>
+  <p class="section-sub">Every system is built custom for your business — not a generic chatbot. A full AI employee that knows your products, speaks your language, and never sleeps.</p>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-num">01 / 06</div>
+      <div class="service-icon"><i class="ti ti-message-chatbot"></i></div>
+      <div class="service-name">AI Customer Support</div>
+      <div class="service-desc">Responds instantly to customer questions on WhatsApp, Instagram, email, and your website — 24/7, in any language.</div>
+      <div class="service-tags"><span class="stag">WhatsApp</span><span class="stag">Instagram</span><span class="stag">Email</span></div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02 / 06</div>
+      <div class="service-icon"><i class="ti ti-calendar-check"></i></div>
+      <div class="service-name">Appointment Booking AI</div>
+      <div class="service-desc">Automatically books, reschedules, and confirms appointments. Syncs with Google Calendar in real time.</div>
+      <div class="service-tags"><span class="stag">Google Calendar</span><span class="stag">Reminders</span></div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03 / 06</div>
+      <div class="service-icon"><i class="ti ti-brand-whatsapp"></i></div>
+      <div class="service-name">WhatsApp & Email Automation</div>
+      <div class="service-desc">Sends automated follow-ups, promotions, reminders and order updates via WhatsApp and email on autopilot.</div>
+      <div class="service-tags"><span class="stag">Bulk Sends</span><span class="stag">Sequences</span></div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">04 / 06</div>
+      <div class="service-icon"><i class="ti ti-refresh"></i></div>
+      <div class="service-name">Auto Follow-Up System</div>
+      <div class="service-desc">Tracks leads and customers, sends personalized follow-ups at the right time, and never lets a deal fall through the cracks.</div>
+      <div class="service-tags"><span class="stag">CRM</span><span class="stag">Leads</span><span class="stag">Pipeline</span></div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">05 / 06</div>
+      <div class="service-icon"><i class="ti ti-currency-dollar"></i></div>
+      <div class="service-name">AI Sales Agent</div>
+      <div class="service-desc">Qualifies leads, answers objections, sends offers, and closes sales — all without a human salesperson involved.</div>
+      <div class="service-tags"><span class="stag">Lead Qualify</span><span class="stag">Close Deals</span></div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">06 / 06</div>
+      <div class="service-icon"><i class="ti ti-plug-connected"></i></div>
+      <div class="service-name">Platform Integration</div>
+      <div class="service-desc">Connects your store, Instagram, WhatsApp, and website into one unified AI system that manages all channels together.</div>
+      <div class="service-tags"><span class="stag">Shopify</span><span class="stag">Instagram</span><span class="stag">WooCommerce</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- HOW IT WORKS -->
+<div class="how" id="how">
+  <div class="how-inner">
+    <p class="section-tag">The Process</p>
+    <h2 class="section-title">Live in 7 Days.<br>No Technical Skills Needed.</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-icon"><i class="ti ti-phone-call"></i></div>
+        <div class="step-name">Free Strategy Call</div>
+        <div class="step-desc">We understand your business, your customers, and exactly what you need automated.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-icon"><i class="ti ti-settings-automation"></i></div>
+        <div class="step-name">We Build Your AI</div>
+        <div class="step-desc">Our team builds and trains your custom AI system — trained on your business data and tone.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-icon"><i class="ti ti-rocket"></i></div>
+        <div class="step-name">We Launch It</div>
+        <div class="step-desc">We connect everything and go live. Full testing, setup, and deployment handled by us.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="step-icon"><i class="ti ti-chart-line"></i></div>
+        <div class="step-name">You Watch It Grow</div>
+        <div class="step-desc">Monitor results in real time. We handle ongoing optimization and improvements every month.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <p class="section-tag">Investment</p>
+  <h2 class="section-title">Simple, Transparent Pricing.<br>Cancel Anytime.</h2>
+  <p class="section-sub">All plans include setup, training, and monthly support. No hidden fees.</p>
+
+  <div class="pricing-grid">
+    <div class="price-card">
+      <div class="price-tier">Starter</div>
+      <div class="price-amount">$99<span>/mo</span></div>
+      <div class="price-period">+ $199 one-time setup</div>
+      <div class="price-divider"></div>
+      <div class="price-features">
+        <div class="price-feat active"><i class="ti ti-check"></i> AI Customer Support Bot</div>
+        <div class="price-feat active"><i class="ti ti-check"></i> WhatsApp Integration</div>
+        <div class="price-feat active"><i class="ti ti-check"></i> Email Auto-Replies</div>
+        <div class="price-feat active"><i class="ti ti-check"></i> Up to 500 conversations/mo</div>
+        <div class="price-feat"><i class="ti ti-minus"></i> Appointment Booking</div>
+        <div class="price-feat"><i class="ti ti-minus"></i> Sales Agent</div>
+      </div>
+      <button class="price-btn" onclick="orderPlan('Starter — $99/mo')">Get Started</button>
+    </div>
+
+    <div class="price-card featured">
+      <div class="price-tier">Growth</div>
+      <div class="price-amount">$249<span>/mo</span></div>
+      <div class="price-period">+ $399 one-time setup</div>
+      <div class="price-divider"></div>
+      <div class="price-features">
+        <div class="price-feat active"><i class="ti ti-check"></i> Everything in Starter</div>
+        <div class="price-feat active"><i class="ti ti-check"></i> Appointment Booking AI</div>
+        <div class="price-feat active"><i class="ti ti-check"></i> Auto Follow-Up System</div>
+        <div class="price-feat active"><i class="ti ti-check"></i> Up to 2,000 conversations/mo</div>
+        <div class="price-feat active"><i class="ti ti-check"></i> CRM Integration</div>
+        <div class="price-feat"><i class="ti ti-minus"></i> AI Sales Agent</div>
+      </div>
+      <button class="price-btn" onclick="orderPlan('Growth — $249/mo')">Get Started</button>
+    </div>
+
+    <div class="price-card">
+      <div class="price-tier">Elite</div>
+      <div class="price-amount">$499<span>/mo</span></div>
+      <div class="price-period">+ $699 one-time setup</div>
+      <div class="price-divider"></div>
+      <div class="price-features">
+        <div class="price-feat active"><i class="ti ti-check"></i> Everything in Growth</div>
+        <div class="price-feat active"><i class="ti ti-check"></i> AI Sales Agent</div>
+        <div class="price-feat active"><i class="ti ti-check"></i> Instagram Integration</div>
+        <div class="price-feat active"><i class="ti ti-check"></i> Store Integration</div>
+        <div class="price-feat active"><i class="ti ti-check"></i> Unlimited conversations</div>
+        <div class="price-feat active"><i class="ti ti-check"></i> Priority Support</div>
+      </div>
+      <button class="price-btn" onclick="orderPlan('Elite — $499/mo')">Get Started</button>
+    </div>
+
+    <div class="price-card">
+      <div class="price-tier">Enterprise</div>
+      <div class="price-amount">$999<span>+/mo</span></div>
+      <div class="price-period">Custom setup fee</div>
+      <div class="price-divider"></div>
+      <div class="price-features">
+        <div class="price-feat active"><i class="ti ti-check"></i> Fully Custom AI System</div>
+        <div class="price-feat active"><i class="ti ti-check"></i> Multi-channel Automation</div>
+        <div class="price-feat active"><i class="ti ti-check"></i> Dedicated Account Manager</div>
+        <div class="price-feat active"><i class="ti ti-check"></i> Custom Integrations</div>
+        <div class="price-feat active"><i class="ti ti-check"></i> SLA Guarantee</div>
+        <div class="price-feat active"><i class="ti ti-check"></i> White-label Option</div>
+      </div>
+      <button class="price-btn" onclick="orderPlan('Enterprise — Custom')">Contact Us</button>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- MARKETS -->
+<div class="markets">
+  <div class="markets-inner">
+    <p class="section-tag">Global Reach</p>
+    <h2 class="section-title">Serving Businesses<br>Worldwide.</h2>
+    <div class="markets-grid">
+      <div class="market-card">
+        <div class="market-flag">🇺🇸</div>
+        <div class="market-name">United States</div>
+        <div class="market-desc">SMBs & service businesses</div>
+      </div>
+      <div class="market-card">
+        <div class="market-flag">🇬🇧</div>
+        <div class="market-name">United Kingdom</div>
+        <div class="market-desc">Clinics, retail & agencies</div>
+      </div>
+      <div class="market-card">
+        <div class="market-flag">🇦🇪</div>
+        <div class="market-name">UAE</div>
+        <div class="market-desc">Premium business market</div>
+      </div>
+      <div class="market-card">
+        <div class="market-flag">🇸🇦</div>
+        <div class="market-name">Saudi Arabia</div>
+        <div class="market-desc">Fastest growing digital market</div>
+      </div>
+      <div class="market-card">
+        <div class="market-flag">🇦🇺</div>
+        <div class="market-name">Australia</div>
+        <div class="market-desc">High-value service sector</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<section class="cta-section">
+  <p class="section-tag">Ready?</p>
+  <h2 class="cta-title">Stop Losing Customers<br>to <em>Slow Replies.</em></h2>
+  <p class="cta-sub">Your AI is ready to be built. Book a free 30-minute strategy call and we'll show you exactly what's possible.</p>
+  <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+    <a href="#contact" class="btn-gold">Book Free Strategy Call</a>
+    <a href="#pricing" class="btn-line">View Pricing</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div id="contact" style="border-top:1px solid var(--border);">
+  <div class="contact">
+    <div class="contact-info">
+      <p class="section-tag">Get In Touch</p>
+      <h2 class="section-title">Let's Build Your<br>AI System.</h2>
+      <p class="section-sub" style="margin-top:1rem;">Message us directly. We respond within a few hours and offer a free strategy session for every new client.</p>
+      <div class="contact-ways">
+        <a href="https://wa.me/96877336445?text=Hi, I'm interested in URBANEX AI automation for my business" target="_blank" class="contact-way">
+          <i class="ti ti-brand-whatsapp"></i>
+          <div>
+            <div class="contact-way-label">WhatsApp</div>
+            <div class="contact-way-text">+968 77336445</div>
+          </div>
+        </a>
+        <a href="mailto:contact@urbanex.ai" class="contact-way">
+          <i class="ti ti-mail"></i>
+          <div>
+            <div class="contact-way-label">Email</div>
+            <div class="contact-way-text">contact@urbanex.ai</div>
+          </div>
+        </a>
+      </div>
+    </div>
+    <div class="payment-box">
+      <div class="payment-title">Payment Details</div>
+      <div class="payment-row">
+        <div class="pay-label">Bank</div>
+        <div class="pay-val">Bank Muscat</div>
+      </div>
+      <div class="payment-row">
+        <div class="pay-label">Account Name</div>
+        <div class="pay-val">Rashid Alabdli</div>
+      </div>
+      <div class="payment-row">
+        <div class="pay-label">Account No.</div>
+        <div class="pay-val">0379076226240018</div>
+      </div>
+      <div class="payment-row">
+        <div class="pay-label">Accepted</div>
+        <div class="pay-val">Bank Transfer · Crypto</div>
+      </div>
+      <p style="font-size:11px;color:var(--text-soft);margin-top:1.5rem;line-height:1.6;">After payment, send your receipt via WhatsApp to start your onboarding immediately.</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo">URBANEX</div>
+  <div class="footer-links">
+    <a href="#services">Services</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="footer-copy">© 2026 URBANEX — AI Automation Agency</div>
+</footer>
+
+<script>
+// Cursor
+const cursor = document.getElementById('cursor');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX - 4 + 'px';
+  cursor.style.top = e.clientY - 4 + 'px';
+});
+
+// Chat animation
+setTimeout(() => {
+  const typing = document.getElementById('typing');
+  const chatWindow = document.getElementById('chatWindow');
+  if(typing) {
+    setTimeout(() => {
+      typing.remove();
+      const msg = document.createElement('div');
+      msg.className = 'msg ai';
+      msg.innerHTML = '<div class="msg-label">AI Agent</div>Perfect! I\'ve booked you for Monday at 2:00 PM. You\'ll receive a confirmation on WhatsApp shortly. Is there anything else?';
+      chatWindow.appendChild(msg);
+      chatWindow.scrollTop = chatWindow.scrollHeight;
+    }, 2500);
+  }
+}, 2000);
+
+// Plan order via WhatsApp
+function orderPlan(plan) {
+  const msg = encodeURIComponent('Hi URBANEX! I\'m interested in the ' + plan + ' plan. I\'d like to learn more.');
+  window.open('https://wa.me/96877336445?text=' + msg, '_blank');
+}
+</script>
+</body>
+</html>
+HTMLEOF
+echo "Done — $(wc -l < /mnt/user-data/outputs/index.html) lines"
+Output
